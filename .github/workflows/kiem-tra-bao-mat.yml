@@ -14,7 +14,11 @@ jobs:
           if git grep -lE '"format":"yhct-encrypted-backup"|"app":"BoCongCu_YHCT_MotFile","version":2' -- . ':!index.html' ':!.github' ; then echo "::error::Co noi dung ban sao luu trong kho"; exit 1; fi
       - name: Chan khoa bi mat
         run: |
-          if git grep -nE '(AIza[0-9A-Za-z_-]{35}|ghp_[A-Za-z0-9]{36}|github_pat_[A-Za-z0-9_]{60,}|sk-[A-Za-z0-9]{32,}|-----BEGIN (RSA |EC )?PRIVATE KEY-----)' ; then echo "::error::Phat hien khoa bi mat"; exit 1; fi
+          PAT='(AIza[0-9A-Za-z_-]{35}|ghp_[A-Za-z0-9]{36}|github_pat_[A-Za-z0-9_]{60,}|sk-[A-Za-z0-9]{32,}|-----BEGIN (RSA |EC )?PRIVATE KEY-----)'
+          # Bo qua cac goi module da ma hoa / thu vien nhung (chuoi base64 ngau nhien de bao nham)
+          if git grep -nE "$PAT" -- . ':!index.html' ':!.github' ; then echo "::error::Phat hien khoa bi mat"; exit 1; fi
+          if perl -0pe 's/(<script type="text\/plain" id="(?:b64|lib)-[^"]*"[^>]*>)[^<]*/$1/g' index.html | grep -nE "$PAT" ; then echo "::error::Phat hien khoa bi mat trong index.html"; exit 1; fi
+          echo "Khong co khoa bi mat"
       - name: Xac nhan cac lop bao ve con trong index.html
         run: |
           grep -q 'Content-Security-Policy' index.html || { echo "::error::Mat CSP"; exit 1; }
