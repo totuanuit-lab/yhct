@@ -1,0 +1,31 @@
+# ===== KHÔNG BAO GIỜ đưa dữ liệu bệnh nhân / bản sao lưu lên GitHub =====
+*Backup*.json
+*backup*.json
+*_MAHOA.json
+*.json
+!package.json
+HoSoKyThuat_*.json
+*.xlsx
+*.docx
+*.csv
+
+# Bí mật, khóa, cấu hình cá nhân
+.env
+.env.*
+*.pem
+*.key
+secrets/
+
+# Tệp hệ điều hành / trình soạn thảo
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+*.tmp
+*.bak
+
+# Mã truy cập / khóa nội dung — TUYỆT ĐỐI không đưa lên kho
+MA_TRUY_CAP*
+*content_codes*
+*.secret

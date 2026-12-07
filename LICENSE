@@ -1,0 +1,27 @@
+Bộ Công Cụ YHCT
+Bản quyền (c) 2026 PhuocLanh. Bảo lưu mọi quyền.
+
+Phần mềm này, gồm mã nguồn, giao diện, dữ liệu tham khảo (phác đồ, danh mục huyệt,
+bệnh danh, dược liệu), hình ảnh và tài liệu kèm theo, thuộc quyền tác giả của PhuocLanh.
+
+Được phép: mở và sử dụng ứng dụng qua đường dẫn do tác giả cung cấp, cho mục đích học tập
+và tham khảo cá nhân.
+
+Không được phép, khi chưa có văn bản đồng ý của tác giả:
+  1. Sao chép, tải về để phân phối lại, đăng lại toàn bộ hoặc một phần mã nguồn hay dữ liệu.
+  2. Sửa đổi, dịch ngược, tách module, hoặc tạo sản phẩm phái sinh.
+  3. Sử dụng cho mục đích thương mại, đào tạo có thu phí, hoặc tích hợp vào sản phẩm khác.
+  4. Xóa hoặc thay đổi thông tin bản quyền.
+
+Phần mềm được cung cấp "nguyên trạng", không kèm bảo đảm. Nội dung chuyên môn chỉ mang tính
+tham khảo, không thay thế chẩn đoán và chỉ định của người hành nghề có chứng chỉ.
+
+Liên hệ cấp phép: PhuocLanh.
+
+----------------------------------------------------------------------
+English summary: Copyright (c) 2026 PhuocLanh. All rights reserved.
+No permission is granted to copy, modify, redistribute, or use this software or its data
+for any purpose other than personal viewing through the author's published link, without
+prior written consent of the author. Provided "as is", without warranty.
+Third-party libraries embedded in the file (three.js, SheetJS, JSZip, html2canvas, ...) remain
+under their own licenses.

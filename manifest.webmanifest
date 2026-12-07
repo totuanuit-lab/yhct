@@ -1,0 +1,16 @@
+{
+  "name": "Bộ Công Cụ YHCT",
+  "short_name": "YHCT",
+  "description": "Bộ công cụ Y học cổ truyền – Phục hồi chức năng, chạy ngoại tuyến",
+  "lang": "vi",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#0D2017",
+  "theme_color": "#1E3D29",
+  "icons": [
+    {"src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable"},
+    {"src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable"}
+  ]
+}
