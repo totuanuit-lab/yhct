@@ -1,0 +1,27 @@
+name: Kiem tra bao mat truoc khi phat hanh
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  quet:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Chan file sao luu / du lieu benh nhan
+        run: |
+          bad=$(git ls-files | grep -Ei '(backup|sao_?luu|_mahoa).*\.json$|\.json$|\.xlsx$|\.csv$' || true)
+          if [ -n "$bad" ]; then echo "::error::Phat hien file du lieu khong duoc phep:"; echo "$bad"; exit 1; fi
+          if git grep -lE '"format":"yhct-encrypted-backup"|"app":"BoCongCu_YHCT_MotFile","version":2' -- . ':!index.html' ':!.github' ; then echo "::error::Co noi dung ban sao luu trong kho"; exit 1; fi
+      - name: Chan khoa bi mat
+        run: |
+          if git grep -nE '(AIza[0-9A-Za-z_-]{35}|ghp_[A-Za-z0-9]{36}|github_pat_[A-Za-z0-9_]{60,}|sk-[A-Za-z0-9]{32,}|-----BEGIN (RSA |EC )?PRIVATE KEY-----)' ; then echo "::error::Phat hien khoa bi mat"; exit 1; fi
+      - name: Xac nhan cac lop bao ve con trong index.html
+        run: |
+          grep -q 'Content-Security-Policy' index.html || { echo "::error::Mat CSP"; exit 1; }
+          grep -q 'bị nhúng trong khung' index.html || { echo "::error::Mat lop chong nhung khung"; exit 1; }
+          grep -q 'yhct-encrypted-backup' index.html || { echo "::error::Mat sao luu ma hoa"; exit 1; }
+          grep -q 'yh-content-keys' index.html || { echo "::error::Mat bang khoa noi dung"; exit 1; }
+          if grep -qE 'id="b64-[a-z0-9]+"[^>]*>PCFET0' index.html; then echo "::error::Co module chua ma hoa"; exit 1; fi
+          grep -q 'yhct_vault_v1' index.html || { echo "::error::Mat cong dang nhap ma hoa"; exit 1; }
+          test -f sw.js -a -f manifest.webmanifest || { echo "::error::Thieu sw.js hoac manifest"; exit 1; }
+          echo "OK"
