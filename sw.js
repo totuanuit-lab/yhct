@@ -1,6 +1,6 @@
 /* Bộ Công Cụ YHCT — service worker: chạy ngoại tuyến, cập nhật nền
    © PhuocLanh. Bảo lưu mọi quyền. */
-const VER = 'yhct-v11.33.1';
+const VER = 'yhct-v11.34.1';
 const CORE = ['./', './index.html', './manifest.webmanifest', './icon-180.png', './icon-192.png', './icon-512.png'];
 
 self.addEventListener('install', e => {
