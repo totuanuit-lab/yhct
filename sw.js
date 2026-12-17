@@ -2,7 +2,7 @@
    © PhuocLanh. Bảo lưu mọi quyền.
    v11.34.2: không dựng lại Request điều hướng (một số trình duyệt nhân Chromium cũ báo lỗi → hiện "Chưa có bản lưu"),
              thử mạng lần 2, trang dự phòng có nút Thử lại / Gỡ bộ nhớ đệm, cài đặt tải index.html một lần. */
-const VER = 'yhct-v11.44.1';
+const VER = 'yhct-v11.46.1';
 const CORE = ['./index.html', './manifest.webmanifest', './icon-180.png', './icon-192.png', './icon-512.png'];
 const PAGE = './index.html';
 
